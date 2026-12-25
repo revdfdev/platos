@@ -230,10 +230,8 @@ export class ThreadsApi {
         attachSocketHandlers(currentSocket);
         push({ type: "connected" });
         emitResume(currentSocket);
-      } catch (err) {
-        terminalError = err instanceof Error ? err : new Error(String(err));
-        closed = true;
-        wake();
+      } catch {
+        void scheduleReconnect();
       }
     };
 
@@ -256,12 +254,11 @@ export class ThreadsApi {
           yield queue.shift()!;
           continue;
         }
-        if (terminalError) throw terminalError;
-        if (closed) break;
         await new Promise<void>((resolve) => {
           waker = resolve;
         });
       }
+      if (terminalError) throw terminalError;
     } finally {
       currentSocket?.disconnect();
     }

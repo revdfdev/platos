@@ -187,9 +187,8 @@ export interface SendMessageOptions {
   signal?: AbortSignal;
   /**
    * Max socket-reconnection retries during a single `send()` call.
-   * Default: 5. After that the iterator emits `{ type: "error", ... }`
-   * and exits. Events that arrive while reconnecting are buffered; none
-   * are dropped.
+   * Default: 5. After that the iterator throws. Events that arrive while
+   * reconnecting are buffered; none are dropped.
    */
   maxReconnectRetries?: number;
   /**
